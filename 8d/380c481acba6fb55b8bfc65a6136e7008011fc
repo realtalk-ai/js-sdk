@@ -1,0 +1,19 @@
+.changeset/embed-launcher-size.md
+  s_83fb0532ac898e::t_409365ac3ba1dd 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8d380c481acba6fb55b8bfc65a6136e7008011fc",
+  "prompts": {},
+  "sessions": {
+    "s_83fb0532ac898e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ba58688-3235-45a1-9df0-bbf0c8a79ac3",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Filip Lindberg <filip.lindberg@callrealtalk.com>"
+    }
+  }
+}
