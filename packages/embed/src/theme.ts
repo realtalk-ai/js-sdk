@@ -1,8 +1,10 @@
 export type Rounding = "small" | "medium" | "large";
+export type LauncherSize = "small" | "medium" | "large";
 
 export interface ThemeOptions {
   accent?: string;
   rounding?: Rounding;
+  launcherSize?: LauncherSize;
 }
 
 export type ThemeTokens = Record<string, string>;
@@ -33,6 +35,12 @@ const ROUNDING_TOKENS: Record<Rounding, ThemeTokens> = {
   large: { "--rt-radius": "20px", "--rt-radius-sm": "12px" },
 };
 
+const LAUNCHER_SIZE_TOKENS: Record<LauncherSize, ThemeTokens> = {
+  small: { "--rt-launcher-size": "44px" },
+  medium: { "--rt-launcher-size": "52px" },
+  large: { "--rt-launcher-size": "65px" },
+};
+
 interface RgbColor {
   red: number;
   green: number;
@@ -45,6 +53,10 @@ export function isHexColor(value: string): boolean {
 
 export function isRounding(value: string): value is Rounding {
   return Object.keys(ROUNDING_TOKENS).includes(value);
+}
+
+export function isLauncherSize(value: string): value is LauncherSize {
+  return Object.keys(LAUNCHER_SIZE_TOKENS).includes(value);
 }
 
 function parseHexColor(hex: string): RgbColor {
@@ -175,6 +187,10 @@ export function resolveTheme(options: ThemeOptions): ThemeTokens {
 
   if (options.rounding !== undefined) {
     Object.assign(tokens, ROUNDING_TOKENS[options.rounding]);
+  }
+
+  if (options.launcherSize !== undefined) {
+    Object.assign(tokens, LAUNCHER_SIZE_TOKENS[options.launcherSize]);
   }
 
   return tokens;

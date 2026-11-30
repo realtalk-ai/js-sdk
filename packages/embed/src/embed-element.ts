@@ -5,6 +5,7 @@ import { DEFAULT_SERVER_URL } from "./session.js";
 import { styles } from "./styles.js";
 import {
   isHexColor,
+  isLauncherSize,
   isRounding,
   resolveTheme,
   type ThemeOptions,
@@ -17,7 +18,7 @@ const BaseElement =
     : (class {} as unknown as typeof HTMLElement);
 
 export class RealtalkEmbedElement extends BaseElement {
-  static observedAttributes = ["accent-color", "rounding"];
+  static observedAttributes = ["accent-color", "rounding", "launcher-size"];
 
   private root: Root | null = null;
   private mountPoint: HTMLElement | null = null;
@@ -100,6 +101,17 @@ export class RealtalkEmbedElement extends BaseElement {
       } else {
         console.warn(
           "[realtalk-embed] rounding must be small, medium or large.",
+        );
+      }
+    }
+
+    const launcherSize = this.getAttribute("launcher-size");
+    if (launcherSize !== null) {
+      if (isLauncherSize(launcherSize)) {
+        options.launcherSize = launcherSize;
+      } else {
+        console.warn(
+          "[realtalk-embed] launcher-size must be small, medium or large.",
         );
       }
     }
