@@ -29,6 +29,7 @@ export const styles = `
   --rt-warn: #f59e0b;
   --rt-radius: 12px;
   --rt-radius-sm: 8px;
+  --rt-launcher-size: 52px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
     Arial, sans-serif;
   color: var(--rt-fg);
@@ -46,18 +47,19 @@ button {
 }
 
 .launcher {
+  --rt-launcher-unit: calc(var(--rt-launcher-size) / 52);
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
+  width: var(--rt-launcher-size);
+  height: var(--rt-launcher-size);
   border: none;
   border-radius: 50%;
   background: var(--rt-accent);
   color: var(--rt-accent-fg);
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 calc(4 * var(--rt-launcher-unit)) calc(16 * var(--rt-launcher-unit)) rgba(0, 0, 0, 0.2);
   transition: transform 0.15s ease;
 }
 
@@ -66,12 +68,17 @@ button {
   transform: scale(1.06);
 }
 
+.launcher svg {
+  width: calc(24 * var(--rt-launcher-unit));
+  height: calc(24 * var(--rt-launcher-unit));
+}
+
 .launcher-badge {
   position: absolute;
-  top: 3px;
-  right: 3px;
-  width: 12px;
-  height: 12px;
+  top: calc(3 * var(--rt-launcher-unit));
+  right: calc(3 * var(--rt-launcher-unit));
+  width: calc(12 * var(--rt-launcher-unit));
+  height: calc(12 * var(--rt-launcher-unit));
   border-radius: 50%;
   background: var(--rt-online);
 }
@@ -92,18 +99,18 @@ button {
 
 .launcher-unread {
   position: absolute;
-  top: -2px;
-  right: -2px;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 5px;
+  top: calc(-2 * var(--rt-launcher-unit));
+  right: calc(-2 * var(--rt-launcher-unit));
+  min-width: calc(20 * var(--rt-launcher-unit));
+  height: calc(20 * var(--rt-launcher-unit));
+  padding: 0 calc(5 * var(--rt-launcher-unit));
   box-sizing: border-box;
-  border-radius: 10px;
+  border-radius: calc(10 * var(--rt-launcher-unit));
   background: var(--rt-danger);
   color: #fff;
-  font-size: 12px;
+  font-size: max(11px, calc(12 * var(--rt-launcher-unit)));
   font-weight: 600;
-  line-height: 20px;
+  line-height: calc(20 * var(--rt-launcher-unit));
   text-align: center;
 }
 

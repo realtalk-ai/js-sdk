@@ -29,7 +29,7 @@ export function Launcher({
       title={label}
       onClick={onOpen}
     >
-      <ChatIcon size={24} />
+      <ChatIcon />
       {hasUnread && (
         <span className="launcher-unread" aria-hidden="true">
           {unreadCount > 9 ? "9+" : unreadCount}

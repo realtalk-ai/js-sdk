@@ -4,6 +4,7 @@ import {
   WIDGET_FOREGROUND,
   contrastRatio,
   isHexColor,
+  isLauncherSize,
   isRounding,
   resolveTheme,
 } from "../src/theme.js";
@@ -151,5 +152,33 @@ describe("resolveTheme rounding", () => {
       "--rt-radius",
       "--rt-radius-sm",
     ]);
+  });
+});
+
+describe("isLauncherSize", () => {
+  it("accepts the three sizes", () => {
+    expect(isLauncherSize("small")).toBe(true);
+    expect(isLauncherSize("medium")).toBe(true);
+    expect(isLauncherSize("large")).toBe(true);
+  });
+
+  it("rejects anything else", () => {
+    expect(isLauncherSize("Small")).toBe(false);
+    expect(isLauncherSize("65px")).toBe(false);
+    expect(isLauncherSize("toString")).toBe(false);
+  });
+});
+
+describe("resolveTheme launcher size", () => {
+  it("returns the size token", () => {
+    expect(resolveTheme({ launcherSize: "large" })).toEqual({
+      "--rt-launcher-size": "65px",
+    });
+  });
+
+  it("combines with the rounding", () => {
+    expect(
+      Object.keys(resolveTheme({ rounding: "small", launcherSize: "large" })),
+    ).toEqual(["--rt-radius", "--rt-radius-sm", "--rt-launcher-size"]);
   });
 });
