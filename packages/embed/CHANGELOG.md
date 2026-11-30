@@ -1,5 +1,11 @@
 # @realtalk-ai/embed
 
+## 0.10.0
+
+### Minor Changes
+
+- dc87774: Add a `launcher-size` attribute to the embed widget that makes the launcher `small`, `medium` or `large`.
+
 ## 0.9.0
 
 ### Minor Changes
