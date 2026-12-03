@@ -175,10 +175,7 @@ function normalizeAnnotation(
         humanAgentName: metadata.human_agent_name ?? null,
       };
     case "inactivity_warning":
-      return {
-        kind: "inactivity_warning",
-        closesInMinutes: metadata.closes_in_minutes ?? null,
-      };
+      return { kind: "inactivity_warning" };
     default:
       return null;
   }

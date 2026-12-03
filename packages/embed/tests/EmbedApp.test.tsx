@@ -1434,7 +1434,7 @@ describe("EmbedApp", () => {
           {
             id: "a3",
             createdAt: "2024-01-01T00:10:00Z",
-            annotation: { kind: "inactivity_warning", closesInMinutes: 1 },
+            annotation: { kind: "inactivity_warning" },
           },
         ],
       });
@@ -1454,7 +1454,7 @@ describe("EmbedApp", () => {
           {
             id: "a3",
             createdAt: "2024-01-01T00:10:00Z",
-            annotation: { kind: "inactivity_warning", closesInMinutes: 1 },
+            annotation: { kind: "inactivity_warning" },
           },
         ],
       });
@@ -1483,7 +1483,7 @@ describe("EmbedApp", () => {
           {
             id: "a3",
             createdAt: "2024-01-01T00:10:00Z",
-            annotation: { kind: "inactivity_warning", closesInMinutes: 1 },
+            annotation: { kind: "inactivity_warning" },
           },
         ],
       });
