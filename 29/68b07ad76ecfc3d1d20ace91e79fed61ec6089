@@ -1,0 +1,27 @@
+packages/core/tests/message-utils.test.ts
+  s_c71eceec885231::t_e23d7a334c8f2c 335-354
+.changeset/inactivity-warning-annotation.md
+  s_c71eceec885231::t_98e484b9a9dc34 1-5
+packages/core/README.md
+  s_c71eceec885231::t_712374c5d8108e 195
+packages/core/src/events.ts
+  s_c71eceec885231::t_71b0bbf104a320 177-181
+packages/core/src/types.ts
+  s_c71eceec885231::t_2b95e8644429d7 105,135-136
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2968b07ad76ecfc3d1d20ace91e79fed61ec6089",
+  "prompts": {},
+  "sessions": {
+    "s_c71eceec885231": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "15a5be58-500b-47c8-9136-5d46bccc6d05",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Filip Lindberg <filip.lindberg@callrealtalk.com>"
+    }
+  }
+}
