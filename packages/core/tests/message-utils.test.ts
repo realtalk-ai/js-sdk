@@ -332,6 +332,26 @@ describe("convertEventForSDK", () => {
     });
   });
 
+  it("normalizes an inactivity warning with the minutes until the chat closes", () => {
+    const event = convertEventForSDK({
+      type: "annotation_created",
+      data: {
+        ...handoffRequested,
+        id: "annotation-4",
+        metadata: { kind: "inactivity_warning", closes_in_minutes: 1 },
+      },
+    });
+
+    expect(event).toEqual({
+      type: "annotation_created",
+      data: {
+        id: "annotation-4",
+        createdAt: "2025-01-01T00:00:01Z",
+        annotation: { kind: "inactivity_warning", closesInMinutes: 1 },
+      },
+    });
+  });
+
   it("drops annotation_created of an unknown kind", () => {
     const event = convertEventForSDK({
       type: "annotation_created",

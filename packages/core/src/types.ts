@@ -102,6 +102,7 @@ export interface BackendMessage {
     type?: string;
     kind?: string;
     human_agent_name?: string | null;
+    closes_in_minutes?: number | null;
     interrupted?: boolean;
     intent?: string;
     rag_documents_used?: string[];
@@ -131,7 +132,8 @@ export interface BackendMessage {
 
 export type Annotation =
   | { kind: "handoff_requested" }
-  | { kind: "human_agent_joined"; humanAgentName: string | null };
+  | { kind: "human_agent_joined"; humanAgentName: string | null }
+  | { kind: "inactivity_warning"; closesInMinutes: number | null };
 
 export interface AnnotationItem {
   id: string;
