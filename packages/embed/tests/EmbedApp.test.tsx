@@ -1424,6 +1424,82 @@ describe("EmbedApp", () => {
       update({ messages: [] });
       expect(screen.queryByText("Filip has joined the chat")).toBeNull();
     });
+
+    it("asks if the visitor is still there when the chat is about to close", async () => {
+      await renderWidget({
+        status: "active",
+        messages: [message("m1", "Thanks, let me check")],
+        annotations: [
+          HUMAN_AGENT_JOINED,
+          {
+            id: "a3",
+            createdAt: "2024-01-01T00:10:00Z",
+            annotation: { kind: "inactivity_warning", closesInMinutes: 1 },
+          },
+        ],
+      });
+      openPanel();
+
+      expect(
+        screen.getByText(
+          "Are you still there? This chat will close soon if there's no reply.",
+        ),
+      ).toBeTruthy();
+    });
+
+    it("drops the inactivity warning once the visitor writes", async () => {
+      const { update } = await renderWidget({
+        status: "active",
+        messages: [message("m1", "Thanks, let me check")],
+        annotations: [
+          HUMAN_AGENT_JOINED,
+          {
+            id: "a3",
+            createdAt: "2024-01-01T00:10:00Z",
+            annotation: { kind: "inactivity_warning", closesInMinutes: 1 },
+          },
+        ],
+      });
+      openPanel();
+
+      update({
+        messages: [
+          message("m1", "Thanks, let me check"),
+          {
+            ...message("m2", "Still here!", "2024-01-01T00:10:30Z"),
+            role: "user",
+          },
+        ],
+      });
+
+      expect(
+        screen.queryByText(
+          "Are you still there? This chat will close soon if there's no reply.",
+        ),
+      ).toBeNull();
+    });
+    it("drops the inactivity warning when the chat ends", async () => {
+      await renderWidget({
+        status: "finished",
+        messages: [message("m1", "Thanks, let me check")],
+        annotations: [
+          HUMAN_AGENT_JOINED,
+          {
+            id: "a3",
+            createdAt: "2024-01-01T00:10:00Z",
+            annotation: { kind: "inactivity_warning", closesInMinutes: 1 },
+          },
+        ],
+      });
+      openPanel();
+
+      expect(screen.getByText("Conversation ended")).toBeTruthy();
+      expect(
+        screen.queryByText(
+          "Are you still there? This chat will close soon if there's no reply.",
+        ),
+      ).toBeNull();
+    });
   });
 
   describe("sounds", () => {

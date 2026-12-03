@@ -603,7 +603,8 @@ button {
   height: 10px;
 }
 
-.connection-bar {
+.connection-bar,
+.inactivity-note {
   align-self: center;
   display: flex;
   align-items: center;
@@ -616,6 +617,15 @@ button {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
   font-size: 12.5px;
   color: var(--rt-fg);
+}
+
+.inactivity-note {
+  margin: 4px auto;
+  text-align: center;
+}
+
+.inactivity-note svg {
+  flex: none;
 }
 
 .connection-bar.offline svg {

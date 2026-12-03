@@ -8,6 +8,7 @@ import {
 import { Markdown } from "@realtalk-ai/react";
 import { formatMessageText, hasText, hasVisibleContent } from "../messages.js";
 import { AiDisclaimer } from "./AiDisclaimer.js";
+import { ClockIcon } from "./icons.js";
 import { SubTasksBadge } from "./SubTasksBadge.js";
 
 // Sub tasks are hidden but could be enabled to show progress on long running
@@ -22,6 +23,7 @@ export function MessageList({
   agentState,
   notice,
   connecting,
+  ended,
 }: {
   messages: Message[];
   timeline: TimelineItem[];
@@ -30,6 +32,7 @@ export function MessageList({
   agentState: AgentState;
   notice: string | null;
   connecting: boolean;
+  ended: boolean;
 }): JSX.Element {
   const listRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -51,7 +54,7 @@ export function MessageList({
       {messages.length === 0 && !connecting && (
         <div className="message agent">{greeting}</div>
       )}
-      {timeline.map((item) => {
+      {timeline.map((item, index) => {
         switch (item.type) {
           case "message": {
             const { message } = item;
@@ -89,6 +92,18 @@ export function MessageList({
                     the chat
                   </div>
                 );
+              case "inactivity_warning": {
+                const isLatestItem = index === timeline.length - 1;
+                const showsWarning = isLatestItem && !ended;
+                if (!showsWarning) return null;
+                return (
+                  <div key={id} className="inactivity-note">
+                    <ClockIcon />
+                    Are you still there? This chat will close soon if there's no
+                    reply.
+                  </div>
+                );
+              }
             }
           }
         }
