@@ -99,8 +99,7 @@ export function MessageList({
                 return (
                   <div key={id} className="inactivity-note">
                     <ClockIcon />
-                    Are you still there? This chat will close soon if there's no
-                    reply.
+                    Are you still there? This chat will close soon.
                   </div>
                 );
               }

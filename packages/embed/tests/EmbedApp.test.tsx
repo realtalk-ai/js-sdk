@@ -1441,9 +1441,7 @@ describe("EmbedApp", () => {
       openPanel();
 
       expect(
-        screen.getByText(
-          "Are you still there? This chat will close soon if there's no reply.",
-        ),
+        screen.getByText("Are you still there? This chat will close soon."),
       ).toBeTruthy();
     });
 
@@ -1473,9 +1471,7 @@ describe("EmbedApp", () => {
       });
 
       expect(
-        screen.queryByText(
-          "Are you still there? This chat will close soon if there's no reply.",
-        ),
+        screen.queryByText("Are you still there? This chat will close soon."),
       ).toBeNull();
     });
     it("drops the inactivity warning when the chat ends", async () => {
@@ -1495,9 +1491,7 @@ describe("EmbedApp", () => {
 
       expect(screen.getByText("Conversation ended")).toBeTruthy();
       expect(
-        screen.queryByText(
-          "Are you still there? This chat will close soon if there's no reply.",
-        ),
+        screen.queryByText("Are you still there? This chat will close soon."),
       ).toBeNull();
     });
   });
