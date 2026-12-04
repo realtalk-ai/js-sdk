@@ -32,6 +32,15 @@ export function WifiOffIcon(): JSX.Element {
   );
 }
 
+export function ClockIcon(): JSX.Element {
+  return (
+    <svg {...iconProps} width={16} height={16}>
+      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+      <path d="M12 7v5l3 3" />
+    </svg>
+  );
+}
+
 export function ChevronDownIcon(): JSX.Element {
   return (
     <svg {...iconProps}>

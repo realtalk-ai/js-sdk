@@ -379,6 +379,7 @@ function Widget({
               agentState={agentState}
               notice={notice}
               connecting={resuming}
+              ended={ended}
             />
             {connectionNote && (
               <div
