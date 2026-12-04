@@ -1,0 +1,19 @@
+.changeset/handoff-inactivity-warning.md
+  s_b534f09e545fc1::t_f2d8c069ba51b0 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f98180d1c7f02cbf76c0874dd9d8c70a7fcb135b",
+  "prompts": {},
+  "sessions": {
+    "s_b534f09e545fc1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4121cdfc-e777-4b7e-86f3-211478b70737",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Filip Lindberg <filip.lindberg@callrealtalk.com>"
+    }
+  }
+}
