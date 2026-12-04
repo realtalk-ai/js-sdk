@@ -1,0 +1,53 @@
+.changeset/inactivity-warning-annotation.md
+  s_c71eceec885231::t_1c8f464538a16f 2,6
+packages/embed/src/components/MessageList.tsx
+  s_c71eceec885231::t_dc6573b34b2649 99-100,103-104
+  s_b534f09e545fc1::t_42b52d45d9309c 102
+  s_c71eceec885231::t_f428433b659375 102
+  s_b534f09e545fc1::t_bdc87826275ac2 57,95-96,105
+  s_b534f09e545fc1::t_1606be3fe9556b 11,101
+  s_b534f09e545fc1::t_587d2ec7828f56 26,35,97-98
+packages/embed/tests/EmbedApp.test.tsx
+  s_c71eceec885231::t_06158f9e42ee5e 1427-1443,1427-1431,1445-1446,1466,1469-1471,1472-1473,1476
+  s_b534f09e545fc1::t_42b52d45d9309c 1444
+  s_c71eceec885231::t_003e6e16534e0e 1444
+  s_b534f09e545fc1::t_bdc87826275ac2 1448-1451,1460-1476
+  s_b534f09e545fc1::t_587d2ec7828f56 1477-1489
+packages/embed/src/styles.ts
+  s_b534f09e545fc1::t_409a97810da9b2 606-607,622-624
+  s_b534f09e545fc1::t_1606be3fe9556b 625,627-630
+  s_b534f09e545fc1::t_5ba0bc01d6a7c7 626
+packages/embed/src/components/icons.tsx
+  s_b534f09e545fc1::t_1606be3fe9556b 35-43
+packages/embed/src/EmbedApp.tsx
+  s_b534f09e545fc1::t_587d2ec7828f56 382
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cac36b5bfe9a9debea15296d82412437bf5642e7",
+  "prompts": {},
+  "humans": {
+    "h_b4fb5580266dfa": {
+      "author": "Filip Lindberg <filip.lindberg@callrealtalk.com>"
+    }
+  },
+  "sessions": {
+    "s_b534f09e545fc1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4121cdfc-e777-4b7e-86f3-211478b70737",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Filip Lindberg <filip.lindberg@callrealtalk.com>"
+    },
+    "s_c71eceec885231": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "15a5be58-500b-47c8-9136-5d46bccc6d05",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Filip Lindberg <filip.lindberg@callrealtalk.com>"
+    }
+  }
+}
