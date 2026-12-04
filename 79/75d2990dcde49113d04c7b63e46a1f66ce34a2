@@ -2,8 +2,10 @@
   s_c71eceec885231::t_1c8f464538a16f 2,6
 packages/embed/src/components/MessageList.tsx
   s_c71eceec885231::t_dc6573b34b2649 96-97,100-101
+  s_b534f09e545fc1::t_42b52d45d9309c 99
 packages/embed/tests/EmbedApp.test.tsx
   s_c71eceec885231::t_06158f9e42ee5e 1427-1443,1445-1446
+  s_b534f09e545fc1::t_42b52d45d9309c 1444
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -11,6 +13,14 @@ packages/embed/tests/EmbedApp.test.tsx
   "base_commit_sha": "7975d2990dcde49113d04c7b63e46a1f66ce34a2",
   "prompts": {},
   "sessions": {
+    "s_b534f09e545fc1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4121cdfc-e777-4b7e-86f3-211478b70737",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Filip Lindberg <filip.lindberg@callrealtalk.com>"
+    },
     "s_c71eceec885231": {
       "agent_id": {
         "tool": "claude",
