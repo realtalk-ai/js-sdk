@@ -48,7 +48,7 @@ The microphone and the agent's audio can also be switched separately from the wi
 
 ## Sounds
 
-The widget plays a sound when a new agent message arrives while the visitor isn't looking at the chat (the widget is minimized, or another tab, window or app is in front), and another sound when a human agent joins. No sounds play while the agent's audio is on. To turn both sounds off on a site, add the `disable-sounds` attribute to the element.
+The widget plays a sound when a new agent message or a warning that the chat is about to close arrives while the visitor isn't looking at the chat (the widget is minimized, or another tab, window or app is in front), and another sound when a human agent joins. No sounds play while the agent's audio is on. To turn both sounds off on a site, add the `disable-sounds` attribute to the element.
 
 ## Demo
 

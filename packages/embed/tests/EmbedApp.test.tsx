@@ -46,6 +46,11 @@ const HUMAN_AGENT_JOINED: AnnotationItem = {
   createdAt: "2024-01-01T00:01:00Z",
   annotation: { kind: "human_agent_joined", humanAgentName: "Filip" },
 };
+const INACTIVITY_WARNING: AnnotationItem = {
+  id: "a3",
+  createdAt: "2024-01-01T00:10:00Z",
+  annotation: { kind: "inactivity_warning" },
+};
 
 const conversation = {
   conversationId: null as string | null,
@@ -1429,14 +1434,7 @@ describe("EmbedApp", () => {
       await renderWidget({
         status: "active",
         messages: [message("m1", "Thanks, let me check")],
-        annotations: [
-          HUMAN_AGENT_JOINED,
-          {
-            id: "a3",
-            createdAt: "2024-01-01T00:10:00Z",
-            annotation: { kind: "inactivity_warning" },
-          },
-        ],
+        annotations: [HUMAN_AGENT_JOINED, INACTIVITY_WARNING],
       });
       openPanel();
 
@@ -1449,14 +1447,7 @@ describe("EmbedApp", () => {
       const { update } = await renderWidget({
         status: "active",
         messages: [message("m1", "Thanks, let me check")],
-        annotations: [
-          HUMAN_AGENT_JOINED,
-          {
-            id: "a3",
-            createdAt: "2024-01-01T00:10:00Z",
-            annotation: { kind: "inactivity_warning" },
-          },
-        ],
+        annotations: [HUMAN_AGENT_JOINED, INACTIVITY_WARNING],
       });
       openPanel();
 
@@ -1478,14 +1469,7 @@ describe("EmbedApp", () => {
       await renderWidget({
         status: "finished",
         messages: [message("m1", "Thanks, let me check")],
-        annotations: [
-          HUMAN_AGENT_JOINED,
-          {
-            id: "a3",
-            createdAt: "2024-01-01T00:10:00Z",
-            annotation: { kind: "inactivity_warning" },
-          },
-        ],
+        annotations: [HUMAN_AGENT_JOINED, INACTIVITY_WARNING],
       });
       openPanel();
 
@@ -1640,6 +1624,25 @@ describe("EmbedApp", () => {
       receiveAnnotation(HUMAN_AGENT_JOINED);
       expect(soundPlayer.play).toHaveBeenCalledTimes(1);
       expect(soundPlayer.play).toHaveBeenCalledWith(HUMAN_AGENT_JOINED_SOUND);
+    });
+
+    it("plays the message sound once for an inactivity warning while the window has no focus", async () => {
+      await renderWidget({ status: "active" });
+      openPanel();
+      hasFocus.mockReturnValue(false);
+
+      receiveAnnotation(INACTIVITY_WARNING);
+      receiveAnnotation(INACTIVITY_WARNING);
+      expect(soundPlayer.play).toHaveBeenCalledTimes(1);
+      expect(soundPlayer.play).toHaveBeenCalledWith(MESSAGE_SOUND);
+    });
+
+    it("plays no sound for an inactivity warning while the visitor watches the open widget", async () => {
+      await renderWidget({ status: "active" });
+      openPanel();
+
+      receiveAnnotation(INACTIVITY_WARNING);
+      expect(soundPlayer.play).not.toHaveBeenCalled();
     });
 
     it("plays nothing while agent audio is on", async () => {
