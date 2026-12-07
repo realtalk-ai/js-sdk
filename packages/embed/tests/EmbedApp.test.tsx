@@ -46,6 +46,11 @@ const HUMAN_AGENT_JOINED: AnnotationItem = {
   createdAt: "2024-01-01T00:01:00Z",
   annotation: { kind: "human_agent_joined", humanAgentName: "Filip" },
 };
+const INACTIVITY_WARNING: AnnotationItem = {
+  id: "a3",
+  createdAt: "2024-01-01T00:10:00Z",
+  annotation: { kind: "inactivity_warning" },
+};
 
 const conversation = {
   conversationId: null as string | null,
@@ -1424,6 +1429,55 @@ describe("EmbedApp", () => {
       update({ messages: [] });
       expect(screen.queryByText("Filip has joined the chat")).toBeNull();
     });
+
+    it("asks if the visitor is still there when the chat is about to close", async () => {
+      await renderWidget({
+        status: "active",
+        messages: [message("m1", "Thanks, let me check")],
+        annotations: [HUMAN_AGENT_JOINED, INACTIVITY_WARNING],
+      });
+      openPanel();
+
+      expect(
+        screen.getByText("Are you still there? This chat will close soon."),
+      ).toBeTruthy();
+    });
+
+    it("drops the inactivity warning once the visitor writes", async () => {
+      const { update } = await renderWidget({
+        status: "active",
+        messages: [message("m1", "Thanks, let me check")],
+        annotations: [HUMAN_AGENT_JOINED, INACTIVITY_WARNING],
+      });
+      openPanel();
+
+      update({
+        messages: [
+          message("m1", "Thanks, let me check"),
+          {
+            ...message("m2", "Still here!", "2024-01-01T00:10:30Z"),
+            role: "user",
+          },
+        ],
+      });
+
+      expect(
+        screen.queryByText("Are you still there? This chat will close soon."),
+      ).toBeNull();
+    });
+    it("drops the inactivity warning when the chat ends", async () => {
+      await renderWidget({
+        status: "finished",
+        messages: [message("m1", "Thanks, let me check")],
+        annotations: [HUMAN_AGENT_JOINED, INACTIVITY_WARNING],
+      });
+      openPanel();
+
+      expect(screen.getByText("Conversation ended")).toBeTruthy();
+      expect(
+        screen.queryByText("Are you still there? This chat will close soon."),
+      ).toBeNull();
+    });
   });
 
   describe("sounds", () => {
@@ -1570,6 +1624,25 @@ describe("EmbedApp", () => {
       receiveAnnotation(HUMAN_AGENT_JOINED);
       expect(soundPlayer.play).toHaveBeenCalledTimes(1);
       expect(soundPlayer.play).toHaveBeenCalledWith(HUMAN_AGENT_JOINED_SOUND);
+    });
+
+    it("plays the message sound once for an inactivity warning while the window has no focus", async () => {
+      await renderWidget({ status: "active" });
+      openPanel();
+      hasFocus.mockReturnValue(false);
+
+      receiveAnnotation(INACTIVITY_WARNING);
+      receiveAnnotation(INACTIVITY_WARNING);
+      expect(soundPlayer.play).toHaveBeenCalledTimes(1);
+      expect(soundPlayer.play).toHaveBeenCalledWith(MESSAGE_SOUND);
+    });
+
+    it("plays no sound for an inactivity warning while the visitor watches the open widget", async () => {
+      await renderWidget({ status: "active" });
+      openPanel();
+
+      receiveAnnotation(INACTIVITY_WARNING);
+      expect(soundPlayer.play).not.toHaveBeenCalled();
     });
 
     it("plays nothing while agent audio is on", async () => {

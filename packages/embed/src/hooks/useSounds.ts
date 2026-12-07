@@ -15,11 +15,12 @@ function visitorIsLooking(open: boolean): boolean {
 }
 
 /**
- * Plays the message sound for a new agent message while the visitor is not
- * looking, and the join sound when a human agent joins. Pass `onMessage` and
- * `onAnnotation` to `useConversation`, which calls them only for live events,
- * and call `unlock` inside the visitor's own gestures. Clicks and key presses
- * anywhere on the page unlock sound too, until it is unlocked.
+ * Plays the message sound for a new agent message or an inactivity warning
+ * while the visitor is not looking, and the join sound when a human agent
+ * joins. Pass `onMessage` and `onAnnotation` to `useConversation`, which calls
+ * them only for live events, and call `unlock` inside the visitor's own
+ * gestures. Clicks and key presses anywhere on the page unlock sound too,
+ * until it is unlocked.
  */
 export function useSounds(
   open: boolean,
@@ -73,10 +74,16 @@ export function useSounds(
       if (!visitorIsLooking(open)) play(MESSAGE_SOUND);
     },
     onAnnotation: (item) => {
-      if (item.annotation.kind !== "human_agent_joined") return;
       if (handledAnnotationIds.current.has(item.id)) return;
       handledAnnotationIds.current.add(item.id);
-      play(HUMAN_AGENT_JOINED_SOUND);
+      switch (item.annotation.kind) {
+        case "human_agent_joined":
+          play(HUMAN_AGENT_JOINED_SOUND);
+          break;
+        case "inactivity_warning":
+          if (!visitorIsLooking(open)) play(MESSAGE_SOUND);
+          break;
+      }
     },
   };
 }

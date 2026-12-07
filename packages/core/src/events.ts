@@ -174,6 +174,8 @@ function normalizeAnnotation(
         kind: "human_agent_joined",
         humanAgentName: metadata.human_agent_name ?? null,
       };
+    case "inactivity_warning":
+      return { kind: "inactivity_warning" };
     default:
       return null;
   }

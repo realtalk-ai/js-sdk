@@ -131,7 +131,8 @@ export interface BackendMessage {
 
 export type Annotation =
   | { kind: "handoff_requested" }
-  | { kind: "human_agent_joined"; humanAgentName: string | null };
+  | { kind: "human_agent_joined"; humanAgentName: string | null }
+  | { kind: "inactivity_warning" };
 
 export interface AnnotationItem {
   id: string;
