@@ -1,5 +1,17 @@
 # @realtalk-ai/embed
 
+## 0.11.0
+
+### Minor Changes
+
+- 77a2694: Add the `inactivity_warning` annotation, sent when a visitor in a chat with a human agent has gone quiet and the chat is about to close. The embed widget shows "Are you still there? This chat will close soon." for it as a pill like the connection notice until the next message arrives or the chat ends, and plays the message sound while the visitor is not looking.
+
+### Patch Changes
+
+- Updated dependencies [77a2694]
+  - @realtalk-ai/core@0.10.0
+  - @realtalk-ai/react@0.11.0
+
 ## 0.10.0
 
 ### Minor Changes
